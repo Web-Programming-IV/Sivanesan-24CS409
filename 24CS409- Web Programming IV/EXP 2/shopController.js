@@ -1,0 +1,15 @@
+import * as service from '../services/shopService.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import ApiError from '../utils/ApiError.js';
+export const create = asyncHandler(async (req, res) => res.status(201).json({ success: true, data: { shop: await service.createShop(req.body) } }));
+export const list = asyncHandler(async (req, res) => res.json({ success: true, data: await service.listShops(req.user, req.query) }));
+export const get = asyncHandler(async (req, res) => res.json({ success: true, data: { shop: await req.shop.populate('ownerId', 'name email phone') } }));
+export const update = asyncHandler(async (req, res) => { if (!['super_admin', 'owner'].includes(req.user.role)) throw new ApiError(403, 'You are not authorized to update this shop'); res.json({ success: true, data: { shop: await service.updateShop(req.shop, req.user, req.body) } }); });
+export const status = asyncHandler(async (req, res) => res.json({ success: true, data: { shop: await service.setShopStatus(req.shop, req.body.isActive) } }));
+const manager = (req) => { if (!service.mayManageShop(req.user, req.shop)) throw new ApiError(403, 'You are not authorized to manage this shop'); };
+export const createEmployee = asyncHandler(async (req, res) => { manager(req); res.status(201).json({ success: true, data: { user: await service.createEmployee(req.shop, req.body) } }); });
+export const listEmployees = asyncHandler(async (req, res) => { manager(req); res.json({ success: true, data: { employees: await service.listEmployees(req.shop) } }); });
+export const updateEmployee = asyncHandler(async (req, res) => { manager(req); res.json({ success: true, data: { user: await service.updateEmployee(req.shop, req.params.userId, req.body) } }); });
+export const assignAgent = asyncHandler(async (req, res) => { manager(req); res.json({ success: true, data: { shop: await service.assignAgent(req.shop, req.body.agentId) } }); });
+export const removeAgent = asyncHandler(async (req, res) => { manager(req); await service.removeAgent(req.shop, req.params.agentId); res.json({ success: true, message: 'Agent removed' }); });
+export const listAgents = asyncHandler(async (req, res) => { manager(req); res.json({ success: true, data: { agents: await service.listAgents(req.shop) } }); });

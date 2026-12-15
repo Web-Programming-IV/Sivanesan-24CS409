@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import * as controller from '../controllers/authController.js';
+import { protect, authorize } from '../middleware/auth.js';
+import validate from '../middleware/validate.js';
+import { authLimiter } from '../middleware/rateLimiters.js';
+import { loginValidation, registerValidation, passwordValidation } from '../validators/authValidators.js';
+import { ROLES } from '../utils/constants.js';
+const router = Router();
+router.post('/login', authLimiter, loginValidation, validate, controller.login);
+router.get('/me', protect, controller.me);
+router.post('/logout', protect, controller.logout);
+router.patch('/change-password', protect, passwordValidation, validate, controller.changePassword);
+router.post('/register', protect, authorize(ROLES.SUPER_ADMIN), registerValidation, validate, controller.register);
+export default router;

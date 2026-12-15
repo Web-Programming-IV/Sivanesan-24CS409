@@ -1,0 +1,5 @@
+import mongoose from 'mongoose';
+const schema = new mongoose.Schema({ shopId: { type: mongoose.Schema.Types.ObjectId, ref: 'Shop', required: true }, medicineId: { type: mongoose.Schema.Types.ObjectId, ref: 'Medicine', required: true }, batchNumber: { type: String, required: true, trim: true, uppercase: true }, expiryDate: { type: Date, required: true }, purchasePricePaise: { type: Number, required: true, min: 0 }, mrpPaise: { type: Number, required: true, min: 0 }, sellingPricePaise: { type: Number, required: true, min: 0 }, availableQuantity: { type: Number, required: true, min: 0 }, isActive: { type: Boolean, default: true } }, { timestamps: true });
+schema.pre('validate', function () { if (this.sellingPricePaise > this.mrpPaise) this.invalidate('sellingPricePaise', 'Selling price cannot exceed MRP'); });
+schema.index({ shopId: 1, medicineId: 1, batchNumber: 1 }, { unique: true }); schema.index({ shopId: 1, expiryDate: 1 }); schema.index({ shopId: 1, medicineId: 1 });
+export default mongoose.model('Inventory', schema);

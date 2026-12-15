@@ -1,0 +1,17 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import morgan from 'morgan';
+import { env } from './config/env.js';
+import authRoutes from './routes/authRoutes.js';
+import shopRoutes from './routes/shopRoutes.js';
+import userRoutes from './routes/userRoutes.js';
+import medicineRoutes from './routes/medicineRoutes.js';
+import inventoryRoutes from './routes/inventoryRoutes.js';
+import { notFound, errorHandler } from './middleware/errorHandler.js';
+const app = express();
+app.use(helmet()); app.use(cors({ origin: env.CLIENT_URL })); app.use(express.json({ limit: '10kb' }));
+if (env.NODE_ENV === 'development') app.use(morgan('dev'));
+app.get('/api/v1/health', (_req, res) => res.json({ success: true, data: { status: 'ok' } }));
+app.use('/api/v1/auth', authRoutes); app.use('/api/v1/shops', shopRoutes); app.use('/api/v1/users', userRoutes); app.use('/api/v1/medicines', medicineRoutes); app.use('/api/v1/inventory', inventoryRoutes); app.use(notFound); app.use(errorHandler);
+export default app;
