@@ -1,0 +1,1 @@
+export default function Dashboard({title}){ return <div><h1 className="text-2xl font-bold">{title} dashboard</h1><p className="mt-2 text-slate-600">This workspace will be built in a future phase.</p></div>; }

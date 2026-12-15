@@ -1,0 +1,15 @@
+import api from './api';
+const unwrap = (promise) => promise.then(({ data }) => data.data);
+export const listShops = (params) => unwrap(api.get('/shops', { params }));
+export const getShop = (id) => unwrap(api.get(`/shops/${id}`));
+export const createShop = (payload) => unwrap(api.post('/shops', payload));
+export const updateShop = (id, payload) => unwrap(api.patch(`/shops/${id}`, payload));
+export const setShopStatus = (id, isActive) => unwrap(api.patch(`/shops/${id}/status`, { isActive }));
+export const listUsers = (params) => unwrap(api.get('/users', { params }));
+export const createUser = (payload) => unwrap(api.post('/auth/register', payload));
+export const listEmployees = (id) => unwrap(api.get(`/shops/${id}/employees`));
+export const createEmployee = (id, payload) => unwrap(api.post(`/shops/${id}/employees`, payload));
+export const updateEmployee = (id, userId, payload) => unwrap(api.patch(`/shops/${id}/employees/${userId}`, payload));
+export const listAgents = (id) => unwrap(api.get(`/shops/${id}/agents`));
+export const assignAgent = (id, agentId) => unwrap(api.post(`/shops/${id}/agents`, { agentId }));
+export const removeAgent = (id, agentId) => unwrap(api.delete(`/shops/${id}/agents/${agentId}`));
