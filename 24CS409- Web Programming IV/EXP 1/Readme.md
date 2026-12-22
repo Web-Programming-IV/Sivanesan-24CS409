@@ -6,7 +6,7 @@ To understand the MERN Stack architecture and set up the foundation of Pharma St
 Connect, a multi-store pharmacy inventory, sales and distributor management system, using 
 MongoDB, Express.js, React.js and Node.js. 
  
-Algorithm 
+Algorithm:
 1. Install Node.js, npm and Git in the development environment. 
 2. Create a project directory named pharmastock-connect with client and server folders. 
 3. Create the frontend application using React and Vite. 
